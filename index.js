@@ -18,11 +18,12 @@ app.use(cors());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 //apis
 import auth from './routes/auth.routes.js';
+import permisos from './routes/permisos.routes.js';
 import { verifyToken } from './middlewares/auth.middleware.js';
 
 const PORT = process.env.PORT || 3000;
 app.use('/auth', auth);
-app.use('/admin', verifyToken);
+app.use('/permisos', verifyToken, permisos);
 
 // Auto-ping cada 2 minutos (120000 ms)
 setInterval(() => {

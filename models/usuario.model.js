@@ -50,5 +50,14 @@ export default (sequelize) => {
     }
   );
 
+  Usuario.associate = (db) => {
+    Usuario.belongsToMany(db['modulos'], {
+      through: db['modulo_usuarios'],
+      foreignKey: 'id_usuario',
+      otherKey: 'id_modulo',
+      as: 'modulos',
+    });
+  };
+
   return Usuario;
 };
